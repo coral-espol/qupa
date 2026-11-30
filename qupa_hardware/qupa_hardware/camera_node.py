@@ -11,6 +11,7 @@ Publishes:
   camera/detections   qupa_msgs/DetectionArray
 """
 
+import json
 import math
 import time
 
@@ -84,6 +85,7 @@ class CameraNode(Node):
         self.declare_parameter('publish_hz',     PUBLISH_HZ_DEFAULT)
         self.declare_parameter('sensor_fps',     SENSOR_FPS_DEFAULT)
         self.declare_parameter('warmup_s',       2.0)
+        self.declare_parameter('tuning_file',    '')   # e.g. ov5647_noir.json for NoIR modules
         self.declare_parameter('vflip',          True)
         self.declare_parameter('inner_radius_px', 64)
         self.declare_parameter('inner_offset_x',  -4)
@@ -143,7 +145,14 @@ class CameraNode(Node):
             self.get_logger().error('picamera2 not found — cannot open camera.')
             return
 
-        self._cam = Picamera2()
+        # picamera2 overrides LIBCAMERA_RPI_TUNING_FILE, so the tuning must be passed here
+        tuning_path = self.get_parameter('tuning_file').value
+        tuning = None
+        if tuning_path:
+            with open(tuning_path) as f:
+                tuning = json.load(f)
+            self.get_logger().info(f'Tuning file: {tuning_path}')
+        self._cam = Picamera2(tuning=tuning)
         frame_us = int(1e6 / sensor_fps)
         cfg = self._cam.create_video_configuration(
             main={'size': (W, H), 'format': 'RGB888'},
