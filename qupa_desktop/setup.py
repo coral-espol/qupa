@@ -32,6 +32,7 @@ setup(
             'shape_observer  = qupa_desktop.shape_observer_node:main',
             'target_logger   = qupa_desktop.target_logger_node:main',
             'plot_targets    = qupa_desktop.plot_targets:main',
+            'bag_to_targets  = qupa_desktop.bag_to_targets:main',
         ],
     },
 )
