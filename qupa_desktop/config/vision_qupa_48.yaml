@@ -1,0 +1,11 @@
+# Generado por calibrate_range — modelo pixel → métrico de la cámara espejo
+/**:
+  ros__parameters:
+    center_x: 296.22
+    center_y: 268.67
+    angle_offset_deg: 2.269
+    angle_direction: -1
+    range_model: log_poly
+    range_coeffs: [0.068223401, -7.4257924]
+    range_min_px: 84.07
+    range_max_px: 101.53
